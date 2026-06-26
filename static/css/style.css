@@ -1,0 +1,66 @@
+/* Custom styling for Markdown to HTML Converter */
+
+body {
+    background-color: #f4f6f9;
+}
+
+main {
+    min-height: 70vh;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+#live-preview {
+    background-color: #ffffff;
+}
+
+#live-preview img {
+    max-width: 100%;
+    height: auto;
+}
+
+#live-preview table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+#live-preview table, #live-preview th, #live-preview td {
+    border: 1px solid #dee2e6;
+    padding: 6px 10px;
+}
+
+#live-preview blockquote {
+    border-left: 4px solid #6c757d;
+    padding-left: 12px;
+    color: #555;
+    font-style: italic;
+}
+
+#live-preview pre {
+    background-color: #2d2d2d;
+    color: #f8f8f2;
+    padding: 10px;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+#live-preview code {
+    background-color: #f1f1f1;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+pre#html-code {
+    font-size: 0.85rem;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+footer p {
+    font-size: 0.9rem;
+}

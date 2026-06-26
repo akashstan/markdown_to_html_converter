@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Markdown to HTML Converter{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-file-earmark-text"></i> Convert Markdown to HTML</h2>
+
+<form method="post" enctype="multipart/form-data" id="convert-form">
+    {% csrf_token %}
+
+    <div class="row">
+        <!-- LEFT SIDE: Markdown Input -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-markdown"></i> Markdown Input</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+
+                    <!-- File Upload -->
+                    <label class="form-label fw-bold">Upload .md File (optional)</label>
+                    <input type="file" name="markdown_file" id="markdown-file" class="form-control mb-3" accept=".md,.txt,.markdown">
+
+                    <!-- Textarea -->
+                    <label class="form-label fw-bold">Or Type Markdown</label>
+                    <textarea name="markdown_text" id="markdown-input" class="form-control flex-grow-1"
+                              rows="15" placeholder="Type your markdown here...">{{ markdown_text|default:'' }}</textarea>
+
+                    <!-- Buttons -->
+                    <div class="mt-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-arrow-right-circle"></i> Convert
+                        </button>
+                        <button type="button" id="clear-btn" class="btn btn-outline-danger">
+                            <i class="bi bi-x-circle"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Live Preview -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-secondary text-white">
+                    <i class="bi bi-eye"></i> Live Preview
+                </div>
+                <div class="card-body">
+                    <div id="live-preview" class="border rounded p-3 bg-white" style="min-height: 400px; overflow:auto;">
+                        <p class="text-muted">Live preview will appear here as you type...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% if converted %}
+<hr class="my-5">
+<h3 class="mb-4"><i class="bi bi-check-circle-fill text-success"></i> Conversion Result</h3>
+
+<div class="row">
+    <!-- Generated HTML Code -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-code-slash"></i> Generated HTML Code</span>
+                <button class="btn btn-sm btn-light" id="copy-html-btn"><i class="bi bi-clipboard"></i> Copy</button>
+            </div>
+            <div class="card-body">
+                <pre id="html-code" class="bg-light p-3 rounded" style="max-height:400px; overflow:auto; white-space: pre-wrap;">{{ html_output }}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rendered HTML Preview -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-window"></i> Rendered HTML Preview</span>
+                <a href="#" id="download-html-btn" class="btn btn-sm btn-light"><i class="bi bi-download"></i> Download</a>
+            </div>
+            <div class="card-body">
+                <div class="border rounded p-3 bg-white" style="max-height:400px; overflow:auto;">
+                    {{ html_output|safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden field to pass HTML output to JS for copy/download -->
+<textarea id="raw-html-data" style="display:none;">{{ html_output }}</textarea>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Pass conversion flag to script.js if needed
+    const wasConverted = {{ converted|yesno:"true,false" }};
+</script>
+{% endblock %}
